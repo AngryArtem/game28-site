@@ -1,0 +1,29 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/game28-site
+  branch: main
+
+locale: ru
+
+media_folder: "images/news"
+public_folder: "/images/news"
+
+collections:
+  - name: "news"
+    label: "Новости GAME28"
+    files:
+      - name: "news_posts"
+        label: "Лента публикаций"
+        file: "content/news.json"
+        fields:
+          - label: "Публикации"
+            name: "posts"
+            widget: "list"
+            add_to_top: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Дата публикации", name: "date", widget: "datetime" }
+              - { label: "Картинка", name: "image", widget: "image", required: false }
+              - { label: "Текст новости", name: "body", widget: "text" }
+              - { label: "Опубликовано", name: "published", widget: "boolean", default: true }
