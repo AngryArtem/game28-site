@@ -1,12 +1,342 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>GAME28 — Панель управления</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GAME28 - Official Website</title>
+
+    <!-- ПИКСЕЛЬНЫЕ ШРИФТЫ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090b12;
+            color: white;
+            font-family: 'VT323', monospace;
+            font-size: 23px;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 85px;
+            background: #111522;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 6%;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #252b3b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Press Start 2P', monospace;
+            color: #62a0ff;
+            font-size: 20px;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #c3c9d8;
+            text-decoration: none;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #62a0ff;
+        }
+
+        /* MAIN BANNER */
+
+        .banner {
+            min-height: 570px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+
+            background:
+                radial-gradient(ellipse at center,
+                #263d6b 0%,
+                #111a30 40%,
+                #090b12 80%);
+        }
+
+        .banner h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(32px, 7vw, 75px);
+            color: white;
+            margin-bottom: 35px;
+            text-shadow: 5px 5px #397ee8;
+        }
+
+        .banner p {
+            color: #aab5cd;
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            padding: 18px 30px;
+            background: #397ee8;
+            border: 2px solid #75aaff;
+            color: white;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: #2561bd;
+            transform: translateY(-4px);
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 85px 10%;
+            text-align: center;
+            scroll-margin-top: 110px;
+        }
+
+        section h2 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 16px;
+            margin-bottom: 35px;
+            color: #62a0ff;
+            line-height: 1.8;
+        }
+
+        section p {
+            color: #aab5cd;
+            font-size: 27px;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #141a29;
+            border: 1px solid #303d57;
+            padding: 30px 20px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: #62a0ff;
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-family: 'Press Start 2P', monospace;
+            color: white;
+            font-size: 10px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            font-size: 23px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 20px;
+            text-align: center;
+            background: #111522;
+            border-top: 1px solid #252b3b;
+            color: #777f91;
+            font-size: 21px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 8px;
+            }
+
+            .banner {
+                min-height: 450px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            section h2 {
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+    <!-- HEADER -->
+
+    <header>
+        <a href="#home" class="logo">GAME28</a>
+
+        <nav>
+            <a href="#home">ГЛАВНАЯ</a>
+            <a href="#about">ОБ ИГРЕ</a>
+            <a href="#gallery">ГАЛЕРЕЯ</a>
+            <a href="#development">РАЗРАБОТКА</a>
+            <a href="#news">НОВОСТИ</a>
+            <a href="#contact">КОНТАКТЫ</a>
+        </nav>
+    </header>
+
+    <!-- MAIN BANNER -->
+
+    <main>
+        <div class="banner" id="home">
+            <h1>GAME28</h1>
+
+            <p>Новая игровая вселенная начинается здесь.</p>
+
+            <a href="#about" class="button">
+                НАЧАТЬ
+            </a>
+        </div>
+
+        <!-- ABOUT -->
+
+        <section id="about">
+            <h2>ОБ ИГРЕ</h2>
+
+            <p>
+                Добро пожаловать в GAME28!
+                Здесь будет история нашей игры,
+                её особенности и игровой мир.
+            </p>
+        </section>
+
+        <!-- GALLERY -->
+
+        <section id="gallery">
+            <h2>ГАЛЕРЕЯ</h2>
+
+            <p>
+                Здесь будут скриншоты, арты
+                и изображения нашей игры.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>SCREENSHOT 01</h3>
+                    <p>Скоро появится</p>
+                </div>
+
+                <div class="card">
+                    <h3>SCREENSHOT 02</h3>
+                    <p>Скоро появится</p>
+                </div>
+
+                <div class="card">
+                    <h3>SCREENSHOT 03</h3>
+                    <p>Скоро появится</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEVELOPMENT -->
+
+        <section id="development">
+            <h2>РАЗРАБОТКА</h2>
+
+            <p>
+                Следи за процессом создания GAME28.
+                Здесь будут этапы разработки,
+                планы и новые возможности.
+            </p>
+        </section>
+
+        <!-- NEWS -->
+
+        <section id="news">
+            <h2>НОВОСТИ</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>НОВОСТИ</h3>
+                    <p>Первые новости скоро!</p>
+                </div>
+
+                <div class="card">
+                    <h3>ОБНОВЛЕНИЯ</h3>
+                    <p>Следи за обновлениями проекта.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+
+        <section id="contact">
+            <h2>КОНТАКТЫ</h2>
+
+            <p>
+                Здесь в будущем появятся контакты
+                разработчиков GAME28.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 GAME28. ALL RIGHTS RESERVED.
+    </footer>
+
 </body>
 </html>
